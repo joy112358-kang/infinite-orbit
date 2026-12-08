@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128"><title>无限环绕 · App 图标</title><rect width="128" height="128" fill="#151629"/><g transform="translate(12.8 12.8) scale(.8)"><g transform="translate(4 12)"><g transform="rotate(-10 60 52)">
+<g fill="none" stroke="#AB9FFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 49.4 36.8 C 44.1 31.7 38.7 28.8 32.3 28.8 C 18.7 28.8 10.5 39.9 10.5 52 C 10.5 65.5 20.4 75.2 32.8 75.2 C 41.2 75.2 48.6 71.6 55.7 63.8"/><path d="M 49.4 36.8 C 44.1 31.7 38.7 28.8 32.3 28.8 C 18.7 28.8 10.5 39.9 10.5 52 C 10.5 65.5 20.4 75.2 32.8 75.2 C 41.2 75.2 48.6 71.6 55.7 63.8" transform="rotate(180 60 52)"/>
+</g><circle cx="60" cy="52" r="4.85" fill="#AB9FFF"/>
+</g></g></g></svg>
