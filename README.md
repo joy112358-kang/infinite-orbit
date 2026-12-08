@@ -2,7 +2,7 @@
 
 **AI 时代的个人管家 · A personal assistant for the AI era**
 
-一套由手机和独立充电底座组成的桌面设备概念。手机横向扣入磁吸托盘后，App 可进入桌面模式，显示充电状态和 AI 回复。拿走手机后，底座继续给已连接的设备供电。
+一套由手机和独立充电底座组成的桌面设备概念。手机横向扣入磁吸托盘后，App 可进入桌面模式，显示充电状态和 AI 回复，并通过无线充电给手机充电。拿走手机后，底座继续给已连接的设备供电。
 
 A desktop device concept that combines a phone with a standalone charging dock. Snap the phone into the magnetic tray in landscape orientation to display charging status and AI replies in the app. The dock keeps powering connected devices when you lift the phone away.
 
