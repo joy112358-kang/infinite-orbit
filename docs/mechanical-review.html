@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moon Phase V6 · 手机与独立充电底座</title>
+<title>无限环绕 V6 · 结构评审 / Infinite Orbit V6 Mechanical Review</title>
 <style>
 :root { font: 15px/1.65 system-ui,"PingFang SC",sans-serif; color:#26262a; background:#eae7e2; }
 * { box-sizing:border-box; }
@@ -32,21 +32,25 @@ ul { margin:.4rem 0; padding-inline-start:1.5rem; }
 a { color:#4c3479; }
 @media (max-width:40rem) { main { padding:1.35rem .85rem 2rem; } .grid { grid-template-columns:1fr; } }
 @media print { main { padding:0; } figure, table { break-inside:avoid; } }
+
+.en{display:block; margin-top:.15em; font-size:.93em}
+h2 .en,figcaption .en{font-size:.82em}
+svg .en-svg{font-size:6px}
 </style>
 </head>
 <body>
 <main>
 <header>
-<h1>Moon Phase V6</h1>
-<p class="lead">手机扣入时是桌面 AI 终端，取下后仍是一台独立四口充电器。</p>
+<h1>无限环绕 V6 · Infinite Orbit V6</h1>
+<p class="lead">手机扣入时是桌面 AI 终端，取下后仍是一台独立四口充电器。<span class="en" lang="en">Dock the phone to create a desktop AI terminal. Lift it away and the four-port charger continues working independently.</span></p>
 </header>
-<img class="hero" src="../assets/dock-id-v6.png" alt="左侧手机横向扣合到底座，右侧手机提起后露出磁吸托盘">
+<img class="hero" src="../assets/dock-id-v6.png" alt="左侧手机横向扣合到底座，右侧手机提起后露出磁吸托盘 / Left: phone docked in landscape. Right: phone lifted above the magnetic tray.">
 
-<h2>手机如何扣上与取走</h2>
+<h2>手机如何扣上与取走<span class="en" lang="en">Docking and removing the phone</span></h2>
 <div class="grid">
 <figure>
-<figcaption>托盘俯视</figcaption>
-<svg role="img" aria-label="磁吸线圈位于托盘中央，相机避空位于左后，两侧设手指槽" viewBox="0 0 236 133">
+<figcaption>托盘俯视<span class="en" lang="en">Tray top view</span></figcaption>
+<svg role="img" aria-label="磁吸线圈位于托盘中央，相机避空位于左后，两侧设手指槽 / The coil is centered in the tray, camera clearance is at the left rear, and finger recesses flank the tray." viewBox="0 0 236 133">
 <rect x="33" y="12" width="170" height="108" rx="16" class="part"/>
 <rect x="37.4" y="25.4" width="161.2" height="81.2" rx="11.8" fill="#79747c"/>
 <rect x="38.5" y="26.5" width="159" height="79" rx="9.2" fill="#f2edf4"/>
@@ -56,32 +60,32 @@ a { color:#4c3479; }
 <rect x="30" y="53" width="14" height="26" rx="4" fill="#f8f7f4" stroke="#766987" stroke-width=".6"/>
 <rect x="192" y="53" width="14" height="26" rx="4" fill="#f8f7f4" stroke="#766987" stroke-width=".6"/>
 <rect x="95" y="105" width="46" height="1.5" rx=".7" fill="#665773"/>
-<text x="61.5" y="45" text-anchor="middle">相机避空</text>
-<text x="118" y="69" text-anchor="middle">线圈占位</text>
-<text x="25" y="69" text-anchor="end">指槽</text><text x="211" y="69">指槽</text>
-<text x="118" y="130" text-anchor="middle">前侧托唇</text>
+<text x="61.5" y="45" text-anchor="middle">相机避空<tspan x="61.5" dy="7" class="en-svg" xml:lang="en">Camera relief</tspan></text>
+<text x="118" y="69" text-anchor="middle">线圈占位<tspan x="118" dy="7" class="en-svg" xml:lang="en">Coil area</tspan></text>
+<text x="25" y="69" text-anchor="end">指槽<tspan x="25" dy="7" class="en-svg" xml:lang="en">Grip</tspan></text><text x="211" y="69">指槽<tspan x="211" dy="7" class="en-svg" xml:lang="en">Grip</tspan></text>
+<text x="118" y="127" text-anchor="middle">前侧托唇<tspan x="118" dy="6" class="en-svg" xml:lang="en">Front lip</tspan></text>
 </svg>
-<p>横向先靠前侧托唇，再落下磁吸对位。取走时从侧槽抬起手机一端，沿边缘剥离磁吸。</p>
+<p>横向先靠前侧托唇，再落下磁吸对位。取走时从侧槽抬起手机一端，沿边缘剥离磁吸。<span class="en" lang="en">In landscape, rest the phone on the front lip first and lower it into magnetic alignment. To remove it, lift one end from a side recess and peel away from the magnets.</span></p>
 </figure>
 <figure>
-<figcaption>扣合侧剖示意</figcaption>
-<svg role="img" aria-label="手机嵌入倾斜壳体，线圈下方预留屏蔽与隔热空间" viewBox="0 0 236 133">
+<figcaption>扣合侧剖示意<span class="en" lang="en">Docked cross-section</span></figcaption>
+<svg role="img" aria-label="手机嵌入倾斜壳体，线圈下方预留屏蔽与隔热空间 / The phone nests into a sloped dock, with room for shielding and insulation below the coil." viewBox="0 0 236 133">
 <path d="M48 105 V82 L156 59 V105 Z" class="part"/>
 <path d="M60 79 L143 61 L143 71 L60 89 Z" fill="#74717a"/>
 <path d="M61 79 L142 62 L142 55 L61 72 Z" fill="#272832" stroke="#171820" stroke-width=".6"/>
 <path d="M81 88 L123 79" fill="none" stroke="#a45236" stroke-width="3"/>
 <path d="M81 92 L124 83" fill="none" stroke="#73617c" stroke-width="1.2" stroke-dasharray="3 2"/>
 <path d="M102 63 L113 32 H171 M122 81 L160 85 H212 M98 94 L157 98 H212" class="stroke"/>
-<text x="174" y="34">手机与薄壳</text>
-<text x="165" y="82">线圈与磁环</text>
-<text x="165" y="95">屏蔽与隔热</text>
-<text x="47" y="118">前</text><text x="151" y="118">后</text>
+<text x="174" y="34">手机与薄壳<tspan x="174" dy="7" class="en-svg" xml:lang="en">Phone and case</tspan></text>
+<text x="165" y="82">线圈与磁环<tspan x="165" dy="7" class="en-svg" xml:lang="en">Coil and magnet</tspan></text>
+<text x="165" y="95">屏蔽与隔热<tspan x="165" dy="7" class="en-svg" xml:lang="en">Shielding and insulation</tspan></text>
+<text x="47" y="118">前<tspan x="47" dy="7" class="en-svg" xml:lang="en">Front</tspan></text><text x="151" y="118">后<tspan x="151" dy="7" class="en-svg" xml:lang="en">Rear</tspan></text>
 </svg>
-<p>装配模型 170 × 108 × 45.44 mm，斜面约 12°。参考手机含薄壳包络 158 × 78 × 9.6 mm，相机凸台另计。</p>
+<p>装配模型 170 × 108 × 45.44 mm，斜面约 12°。参考手机含薄壳包络 158 × 78 × 9.6 mm，相机凸台另计。<span class="en" lang="en">The assembly measures 170 × 108 × 45.44 mm and tilts approximately 12°. The reference phone envelope with a slim case is 158 × 78 × 9.6 mm, excluding the camera bump.</span></p>
 </figure>
 <figure>
-<figcaption>背面接口</figcaption>
-<svg role="img" aria-label="背面从左到右 USB-C1、USB-C2、USB-C3、USB-A1，右上方独立电源口" viewBox="0 0 236 100">
+<figcaption>背面接口<span class="en" lang="en">Rear ports</span></figcaption>
+<svg role="img" aria-label="背面从左到右 USB-C1、USB-C2、USB-C3、USB-A1，右上方独立电源口 / Rear ports from left to right: USB-C1, USB-C2, USB-C3, USB-A1. The DC input is above on the right." viewBox="0 0 236 100">
 <rect x="33" y="23" width="170" height="45" rx="8" class="part"/>
 <rect x="54" y="49" width="126" height="15" rx="4" fill="#aba39b"/>
 <g fill="#2b2b30">
@@ -95,43 +99,43 @@ a { color:#4c3479; }
 <text x="62" y="83" text-anchor="middle">C1</text><text x="98" y="83" text-anchor="middle">C2</text>
 <text x="134" y="83" text-anchor="middle">C3</text><text x="173" y="83" text-anchor="middle">A1</text>
 </svg>
-<p>USB 线和电源线向后走，首版沿用 24 V / 150 W 外置适配器。底座右侧保留轻触配对键及状态灯，正面保留五相月相标识。</p>
+<p>USB 线和电源线向后走，首版沿用 24 V / 150 W 外置适配器。底座右侧保留轻触配对键及状态灯，概念图正面使用无限环绕标志，现有 CAD 保留早期标志占位。<span class="en" lang="en">Route USB and power toward the rear. The first version uses an external 24 V / 150 W adapter. A pairing button and status light sit on the right. The render shows the Infinite Orbit mark. The supplied CAD assembly retains its earlier logo placeholder.</span></p>
 </figure>
 <figure>
-<figcaption>两条独立支路</figcaption>
-<svg role="img" aria-label="24 V 电源独立给 USB 四口和手机无线充电支路供电" viewBox="0 0 236 100">
-<rect x="15" y="33" width="52" height="30" rx="6" class="part"/><text x="41" y="51" text-anchor="middle">24 V 输入</text>
+<figcaption>两条独立支路<span class="en" lang="en">Independent power paths</span></figcaption>
+<svg role="img" aria-label="24 V 电源独立给 USB 四口和手机无线充电支路供电 / A 24 V supply feeds independent four-port USB and wireless charging branches." viewBox="0 0 236 100">
+<rect x="15" y="33" width="52" height="30" rx="6" class="part"/><text x="41" y="51" text-anchor="middle">24 V 输入<tspan x="41" dy="7" class="en-svg" xml:lang="en">24 V input</tspan></text>
 <path d="M67 48H92M92 24V74M92 24H118M92 74H118" class="stroke"/>
 <rect x="118" y="10" width="102" height="28" rx="6" fill="#ece5f1" stroke="#9f91ad" stroke-width=".65"/>
 <rect x="118" y="60" width="102" height="28" rx="6" fill="#efece7" stroke="#ad9f91" stroke-width=".65"/>
-<text x="169" y="27" text-anchor="middle">独立 PD / USB 四口</text>
-<text x="169" y="77" text-anchor="middle">独立无线充电模块</text>
+<text x="169" y="27" text-anchor="middle">独立 PD / USB 四口<tspan x="169" dy="7" class="en-svg" xml:lang="en">Four USB ports</tspan></text>
+<text x="169" y="77" text-anchor="middle">独立无线充电模块<tspan x="169" dy="7" class="en-svg" xml:lang="en">Wireless charging</tspan></text>
 </svg>
-<p>主控通过 BLE 向手机显示端口数据。USB 协商与保护由底座本地执行。</p>
+<p>主控通过 BLE 向手机显示端口数据。USB 协商与保护由底座本地执行。<span class="en" lang="en">The controller sends port data to the phone over BLE. The dock handles USB negotiation and protection locally.</span></p>
 </figure>
 </div>
 
-<h2>设备能力与功率分配</h2>
+<h2>设备能力与功率分配<span class="en" lang="en">Device capabilities and power allocation</span></h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th scope="col">场景</th><th scope="col">手机</th><th scope="col">底座</th></tr></thead>
+<thead><tr><th scope="col">场景<span class="en" lang="en">Scenario</span></th><th scope="col">手机<span class="en" lang="en">Phone</span></th><th scope="col">底座<span class="en" lang="en">Dock</span></th></tr></thead>
 <tbody>
-<tr><td>扣合</td><td>横屏显示端口功率，手机麦克风和扬声器负责 AI 交互，通过手机 Wi‑Fi 或 4G 联网。</td><td>3 × USB‑C + 1 × USB‑A 运行。留有功率与温度余量时，给手机无线充电，目标最高 15 W。</td></tr>
-<tr><td>取走</td><td>继续作为正常手机使用。正在处理的 AI 会话可留在手机上继续。</td><td>关闭手机无线支路，已连接的 USB 端口维持原供电合同。四口共享上限为 100 W，新接负载按可用预算协商。</td></tr>
-<tr><td>未配对或手机锁屏</td><td>充电与桌面 App 分开。打开 App 后可进入桌面模式，后台行为按目标手机系统联调。</td><td>USB 仍按本地控制供电，也可识别和服务适配的无线充电手机。</td></tr>
+<tr><td>扣合<span class="en" lang="en">Docked</span></td><td>横屏显示端口功率，手机麦克风和扬声器负责 AI 交互，通过手机 Wi‑Fi 或 4G 联网。<span class="en" lang="en">The landscape view shows port power. The phone provides the microphone, speaker, and Wi-Fi or 4G connection for AI.</span></td><td>3 × USB‑C + 1 × USB‑A 运行。留有功率与温度余量时，给手机无线充电，目标最高 15 W。<span class="en" lang="en">Three USB-C ports and one USB-A port stay active. Wireless charging targets up to 15 W when power and temperature allow.</span></td></tr>
+<tr><td>取走<span class="en" lang="en">Undocked</span></td><td>继续作为正常手机使用。正在处理的 AI 会话可留在手机上继续。<span class="en" lang="en">The phone works normally and can continue the active AI session.</span></td><td>关闭手机无线支路，已连接的 USB 端口维持原供电合同。四口共享上限为 100 W，新接负载按可用预算协商。<span class="en" lang="en">The phone’s wireless branch stops. Existing USB contracts stay active as a design goal. New loads negotiate within the available share of the 100 W budget.</span></td></tr>
+<tr><td>未配对或手机锁屏<span class="en" lang="en">Unpaired or phone locked</span></td><td>充电与桌面 App 分开。打开 App 后可进入桌面模式，后台行为按目标手机系统联调。<span class="en" lang="en">Charging runs independently of the app. Open the app to enter desktop mode. Background behavior must be verified on target platforms.</span></td><td>USB 仍按本地控制供电，也可识别和服务适配的无线充电手机。<span class="en" lang="en">Local USB control remains available. Compatible phones can also use wireless charging.</span></td></tr>
 </tbody>
 </table>
 </div>
-<p>首版按 <strong>有线与无线合计最高 100 W</strong> 规划，优先保留既有有线 PD 合同。手机扣合时若有线预算已占满，手机仍可用作显示与 AI 入口，无线支路等待余量。例如有线分配 85 W 时，手机无线最多分配 15 W。是否达到 15 W 取决于手机、保护壳、对位和整机温升。<a href="https://www.wirelesspowerconsortium.com/standards/qi-wireless-charging/">WPC 无线充电资料</a></p>
+<p>首版按 <strong>有线与无线合计最高 100 W</strong> 规划，优先保留既有有线 PD 合同。手机扣合时若有线预算已占满，手机仍可用作显示与 AI 入口，无线支路等待余量。例如有线分配 85 W 时，手机无线最多分配 15 W。是否达到 15 W 取决于手机、保护壳、对位和整机温升。<a href="https://www.wirelesspowerconsortium.com/standards/qi-wireless-charging/">WPC 无线充电资料 / WPC wireless charging guide</a><span class="en" lang="en">The first design target is up to 100 W for wired and wireless charging combined. Protect existing wired PD contracts. When the wired budget is full, the docked phone can still display statistics and use AI while wireless charging waits for headroom. An 85 W wired allocation leaves up to 15 W for wireless charging. The phone, case, alignment, and temperature determine actual output.</span></p>
 
-<h2>结构件与首样验证</h2>
+<h2>结构件与首样验证<span class="en" lang="en">Mechanical parts and prototype validation</span></h2>
 <ul>
-<li><strong>上壳与托盘</strong>沿用暖矿物灰圆角机身。烟灰托盘可从底座拆修，薄壳随手机一起取走。不同机型适配要同时对照外形、相机避空和无线接收线圈位置。</li>
-<li><strong>磁吸与取放</strong>以磁环对位、托唇承托、两侧指槽辅助取走。保留防滑脚垫和底部配重空间。用首款手机实测保持力、单手揭起力与反复插拔时底座是否位移。</li>
-<li><strong>无线散热</strong>线圈下方预留铁氧体屏蔽及隔热空间，功率器件与无线线圈分区。首样测手机满功率时的接触面温升、异物检测和无线功率降额。</li>
-<li><strong>系统验收</strong>在 C1 给电脑充电时反复扣合与取下手机，用 PD 分析仪记录合同、VBUS 及主控重启表现。同时验证 BLE 断连、App 未运行和无线支路暂停时的 USB 供电。</li>
+<li><strong>上壳与托盘</strong>沿用暖矿物灰圆角机身。烟灰托盘可从底座拆修，薄壳随手机一起取走。不同机型适配要同时对照外形、相机避空和无线接收线圈位置。<span class="en" lang="en">Upper shell and tray. Keep the rounded warm-gray body. The smoked-gray tray comes out for service and the slim case stays with the phone. Fit checks must account for the phone outline, camera clearance, and wireless receiver location.</span></li>
+<li><strong>磁吸与取放</strong>以磁环对位、托唇承托、两侧指槽辅助取走。保留防滑脚垫和底部配重空间。用首款手机实测保持力、单手揭起力与反复插拔时底座是否位移。<span class="en" lang="en">Magnetic alignment and handling. Use the magnet ring, support lip, and side recesses for guided placement and removal. Keep non-slip feet and space for ballast. Measure retention, one-handed lift force, and dock movement with the first supported phone.</span></li>
+<li><strong>无线散热</strong>线圈下方预留铁氧体屏蔽及隔热空间，功率器件与无线线圈分区。首样测手机满功率时的接触面温升、异物检测和无线功率降额。<span class="en" lang="en">Wireless thermal design. Reserve room for ferrite shielding and insulation below the coil and separate it from power components. Test contact temperature, foreign-object detection, and wireless derating under load.</span></li>
+<li><strong>系统验收</strong>在 C1 给电脑充电时反复扣合与取下手机，用 PD 分析仪记录合同、VBUS 及主控重启表现。同时验证 BLE 断连、App 未运行和无线支路暂停时的 USB 供电。<span class="en" lang="en">System validation. With a laptop charging on C1, repeatedly dock and undock the phone while using a PD analyzer to track contracts and VBUS. Check controller restart behavior and USB power after BLE loss, app exit, and wireless charging pauses.</span></li>
 </ul>
-<p class="lead">结构模型使用通用手机、线圈和电路板占位。托盘卡扣、配重、线圈选型和量产公差需结合首款手机实物确定。</p>
+<p class="lead">结构模型使用通用手机、线圈和电路板占位。托盘卡扣、配重、线圈选型和量产公差需结合首款手机实物确定。<span class="en" lang="en">The mechanical model uses generic phone, coil, and PCB placeholders. Tray clips, ballast, coil selection, and production tolerances depend on the first supported phone.</span></p>
 </main>
 </body>
 </html>

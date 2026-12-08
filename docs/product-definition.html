@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moon Phase · 产品功能定义</title>
+<title>无限环绕 · 产品功能定义 / Infinite Orbit Product Definition</title>
 <style>
 :root { color:#25252b; background:#ebe8e3; font:15px/1.65 system-ui,"PingFang SC",sans-serif; }
 *{box-sizing:border-box} body{margin:0} main{max-width:1030px;margin:auto;padding:2.25rem 2rem 3rem;background:#faf9f7}
@@ -29,103 +29,119 @@ button[aria-pressed="true"]{background:#51378b;color:#fff;border-color:#51378b} 
 th,td{border-bottom:1px solid #dfd9d1;text-align:left;padding:.49rem .6rem;vertical-align:top}
 th{background:#ebe6df} .foot{color:#5d5665;margin-top:.65rem}
 @media(max-width:42rem){main{padding:1.2rem .8rem 2rem}.grid{grid-template-columns:1fr}}
+
+.en {display:block; margin-top:.16em; font-size:.94em}
+h1 .en,h2 .en,h3 .en,.preview .en {font-size:.81em}
+button .en {font-size:.8em}
 </style>
 </head>
 <body>
 <main>
 <header>
-<h1>Moon Phase 产品功能定义</h1>
-<p class="lead">手机扣到底座后自动连接，App 显示实时充电和 AI 结果。拿起手机可以继续当前会话，底座继续为桌上设备供电。</p>
+<h1>无限环绕 · 产品功能定义<span class="en" lang="en">Infinite Orbit · Product Definition</span></h1>
+<p class="lead">手机扣到底座后自动连接，App 显示实时充电和 AI 结果。拿起手机可以继续当前会话，底座继续为桌上设备供电。<span class="en" lang="en">Dock the phone to connect automatically and see live charging data and AI replies in the app. Lift the phone to continue the conversation while the dock powers desktop devices.</span></p>
 </header>
 
-<h2>产品分工</h2>
+<h2>产品分工<span class="en" lang="en">System roles</span></h2>
 <div class="grid">
 <article class="panel">
-<h3>底座</h3>
-<p>插电常供电，后置 3 × USB‑C 和 1 × USB‑A，托盘给支持的手机无线充电。底座本地负责 PD 协商、功率分配与保护。ESP32-S3 向 App 报告在位、功率和故障状态，并处理经授权的设备指令。机身灯只提示配对和连接状态。</p>
+<h3>底座<span class="en" lang="en">Dock</span></h3>
+<p>插电常供电，后置 3 × USB‑C 和 1 × USB‑A，托盘给支持的手机无线充电。底座本地负责 PD 协商、功率分配与保护。ESP32-S3 向 App 报告在位、功率和故障状态，并处理经授权的设备指令。机身灯只提示配对和连接状态。<span class="en" lang="en">The mains-powered dock has three rear USB-C ports, one USB-A port, and a tray for compatible phones. PD negotiation, allocation, and protection run locally. The ESP32-S3 reports phone presence, power, and faults and processes authorized commands. The hardware indicator shows pairing and connection only.</span></p>
 </article>
 <article class="panel">
-<h3>手机 App 与云端</h3>
-<p>App 负责配对、桌面仪表、语音与文字输入，以及所有用户可见的 AI 和设备反馈。手机采音、显示和播放。云端负责语音识别、意图处理、生成结果与可选合成语音，结果直接下发 App。</p>
+<h3>手机 App 与云端<span class="en" lang="en">Phone app and cloud</span></h3>
+<p>App 负责配对、桌面仪表、语音与文字输入，以及所有用户可见的 AI 和设备反馈。手机采音、显示和播放。云端负责语音识别、意图处理、生成结果与可选合成语音，结果直接下发 App。<span class="en" lang="en">The app handles pairing, the dashboard, voice and text input, and all user-facing AI and device feedback. The phone records audio, displays results, and plays audio. The cloud recognizes speech, interprets intent, generates replies, and optionally synthesizes speech. Results go directly to the app.</span></p>
 </article>
 </div>
 
-<h2>扣合、自动连接与离座</h2>
+<h2>扣合、自动连接与离座<span class="en" lang="en">Docking, reconnection, and undocking</span></h2>
 <ol>
-<li><strong>首次配对。</strong>在 App 点「添加底座」，长按机身侧键打开限时配对，核对设备名称与底部标识后确认。一次只绑定一台主手机。状态查看无需登录 AI 服务，第一次使用云端语音再请求麦克风权限并说明上传范围。Wi‑Fi 可稍后配置。</li>
-<li><strong>平时扣合。</strong>底座检测有设备在托盘上，发出在位事件。已授权的 App 自动连接、校验底座身份并拉取完整状态。确认是主手机就座后，前台 App 自动切换到横屏桌面页，显示正在连接或已连接以及各口功率。</li>
-<li><strong>分开判断就座和连接。</strong>独立在位检测用于判断托盘，BLE / Wi‑Fi 认证用于判断连接权限。托盘有物与主手机在附近同时成立，也不足以证明是同一台手机。首版仅对白名单机型开放自动切换，由 App 和底座关联在位与手机侧可用的充电或贴合信号。信号不充分时，保持已连接并提供「进入桌面模式」；无线因预算暂停时也可手动进入。</li>
-<li><strong>锁屏和后台。</strong>开机或重新进入 App 后可自动恢复已授权连接。锁屏或后台重连按系统允许情况验证，App 保持系统规定的前台启动与解锁流程。底座本地供电和在位检测独立运行。<a href="https://developer.apple.com/documentation/corebluetooth">Apple Core Bluetooth</a> · <a href="https://developer.apple.com/documentation/AccessorySetupKit">Apple AccessorySetupKit</a> · <a href="https://developer.android.com/develop/connectivity/bluetooth/ble/background">Android BLE 后台通信</a></li>
-<li><strong>拿走手机。</strong>停止手机无线充电，横屏桌面页恢复为移动布局，当前 AI 文本保留；在途云端会话可继续。USB 端口原有供电合同以保留为设计目标。链路断开后，仪表停止显示实时数据，将最后一笔功率标为「上次更新」。</li>
+<li><strong>首次配对。</strong>在 App 点「添加底座」，长按机身侧键打开限时配对，核对设备名称与底部标识后确认。一次只绑定一台主手机。状态查看无需登录 AI 服务，第一次使用云端语音再请求麦克风权限并说明上传范围。Wi‑Fi 可稍后配置。<span class="en" lang="en">First pairing. Select “Add dock” in the app, hold the side button to start a timed pairing window, and verify the name and label. Pair one primary phone at a time. Dock status works without AI sign-in. Request microphone access and explain audio upload when cloud voice is first used. Wi-Fi can be configured later.</span></li>
+<li><strong>平时扣合。</strong>底座检测有设备在托盘上，发出在位事件。已授权的 App 自动连接、校验底座身份并拉取完整状态。确认是主手机就座后，前台 App 自动切换到横屏桌面页，显示正在连接或已连接以及各口功率。<span class="en" lang="en">Routine docking. The dock detects an object in the tray and sends a presence event. The authorized app reconnects, verifies the dock, and fetches a full snapshot. After confirming that the primary phone is seated, the foreground app switches to landscape mode and shows connection and port status.</span></li>
+<li><strong>分开判断就座和连接。</strong>独立在位检测用于判断托盘，BLE / Wi‑Fi 认证用于判断连接权限。托盘有物与主手机在附近同时成立，也不足以证明是同一台手机。首版仅对白名单机型开放自动切换，由 App 和底座关联在位与手机侧可用的充电或贴合信号。信号不充分时，保持已连接并提供「进入桌面模式」；无线因预算暂停时也可手动进入。<span class="en" lang="en">Separate seating from connectivity. A presence sensor detects objects, and BLE or Wi-Fi authentication verifies access. A nearby paired phone and an occupied tray do not prove the same device is seated. Automatic switching is limited to validated phone models and correlates dock presence with available phone charging or fit signals. If signals are inconclusive, or wireless charging is paused for budget reasons, offer “Enter desktop mode” manually.</span></li>
+<li><strong>锁屏和后台。</strong>开机或重新进入 App 后可自动恢复已授权连接。锁屏或后台重连按系统允许情况验证，App 保持系统规定的前台启动与解锁流程。底座本地供电和在位检测独立运行。<a href="https://developer.apple.com/documentation/corebluetooth">Apple Core Bluetooth</a> · <a href="https://developer.apple.com/documentation/AccessorySetupKit">Apple AccessorySetupKit</a> · <a href="https://developer.android.com/develop/connectivity/bluetooth/ble/background">Android BLE 后台通信 / Android BLE background communication</a><span class="en" lang="en">Lock screen and background. Restore an authorized connection when the app launches or returns to the foreground. Test background and lock-screen behavior within platform limits and follow system launch and unlock rules. Local power and presence detection remain independent.</span></li>
+<li><strong>拿走手机。</strong>停止手机无线充电，横屏桌面页恢复为移动布局，当前 AI 文本保留；在途云端会话可继续。USB 端口原有供电合同以保留为设计目标。链路断开后，仪表停止显示实时数据，将最后一笔功率标为「上次更新」。<span class="en" lang="en">Undocking. Phone wireless charging stops, the app returns to its mobile layout, and current AI text remains available. In-flight cloud requests can continue. Retaining existing USB power contracts is a design goal. If the local link drops, mark the last reading stale and show when it was updated.</span></li>
 </ol>
 
-<h2>底座与 App 用什么传</h2>
+<h2>底座与 App 用什么传<span class="en" lang="en">Dock-to-app connections</span></h2>
 <div class="table-wrap"><table>
-<thead><tr><th scope="col">链路</th><th scope="col">传输内容与回退</th></tr></thead>
+<thead><tr><th scope="col">链路<span class="en" lang="en">Connection</span></th><th scope="col">传输内容与回退<span class="en" lang="en">What it carries and fallback behavior</span></th></tr></thead>
 <tbody>
-<tr><td><strong>BLE · 默认</strong></td><td>首次发现、自动重连、在位事件、端口功率、告警、已确认的控制指令和执行回执。兼容设备只用 BLE 即可完整使用底座管理功能。</td></tr>
-<tr><td><strong>同一局域网 Wi‑Fi · 可选</strong></td><td>配网后承载同一套实时状态和控制消息，可扩展日志与升级。底座以已绑定身份校验连接。本地网络权限未开启、办公室访客网隔离或 Wi‑Fi 断开时，BLE 可用则继续本地操作。BLE 不可用时，已完成配网且可达的已授权 Wi‑Fi 可独立工作。<a href="https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy">Apple 本地网络权限</a> · <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/coexist.html">ESP32-S3 无线共存</a></td></tr>
-<tr><td><strong>手机 ↔ 云端</strong></td><td>手机使用自己的 Wi‑Fi 或移动数据上传获授权的语音或文字。云端经加密连接向 App 返回识别文本、生成中的文本、最终答案、结构化结果和可选语音。底座的局域网状态与手机能否访问云端分别显示。</td></tr>
+<tr><td><strong>BLE · 默认</strong><span class="en" lang="en">BLE · Default</span></td><td>首次发现、自动重连、在位事件、端口功率、告警、已确认的控制指令和执行回执。兼容设备只用 BLE 即可完整使用底座管理功能。<span class="en" lang="en">Discovery, reconnect, seating events, port power, alerts, approved commands, and acknowledgments. BLE alone supports all dock management functions.</span></td></tr>
+<tr><td><strong>同一局域网 Wi‑Fi · 可选</strong><span class="en" lang="en">Wi-Fi on the same LAN · Optional</span></td><td>配网后承载同一套实时状态和控制消息，可扩展日志与升级。底座以已绑定身份校验连接。本地网络权限未开启、办公室访客网隔离或 Wi‑Fi 断开时，BLE 可用则继续本地操作。BLE 不可用时，已完成配网且可达的已授权 Wi‑Fi 可独立工作。<a href="https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy">Apple 本地网络权限 / Apple local network permissions</a> · <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/coexist.html">ESP32-S3 无线共存 / ESP32-S3 radio coexistence</a><span class="en" lang="en">After provisioning, Wi-Fi carries the same status and commands and can support logs and updates. The dock authenticates the paired identity. Fall back to BLE if local-network permission is denied, the guest network isolates devices, or Wi-Fi disconnects. Already provisioned and reachable Wi-Fi can also work on its own if BLE is unavailable.</span></td></tr>
+<tr><td><strong>手机 ↔ 云端</strong><span class="en" lang="en">Phone ↔ Cloud</span></td><td>手机使用自己的 Wi‑Fi 或移动数据上传获授权的语音或文字。云端经加密连接向 App 返回识别文本、生成中的文本、最终答案、结构化结果和可选语音。底座的局域网状态与手机能否访问云端分别显示。<span class="en" lang="en">The phone uploads authorized voice or text over Wi-Fi or mobile data. The encrypted cloud link streams transcripts, generated text, final answers, structured results, and optional audio to the app. Dock LAN status and cloud reachability are shown separately.</span></td></tr>
 </tbody>
 </table></div>
-<p class="foot">App 对同一底座同时只选一条控制通道。切换后先同步完整状态，用序号和命令 ID 去重。底座控制仅接受已绑定设备的授权请求，AI 输出需经允许的设备指令和 App 确认流程。冲击保护、过温保护和正常 PD 协商一直由底座本地管理。</p>
+<p class="foot">App 对同一底座同时只选一条控制通道。切换后先同步完整状态，用序号和命令 ID 去重。底座控制仅接受已绑定设备的授权请求，AI 输出需经允许的设备指令和 App 确认流程。冲击保护、过温保护和正常 PD 协商一直由底座本地管理。<span class="en" lang="en">Use one control channel at a time. Fetch a full snapshot on handover and deduplicate events and commands using sequence numbers and command IDs. The dock accepts only authorized requests from paired devices. AI actions go through an allowlist and in-app confirmation. Surge protection, thermal protection, and PD negotiation remain local.</span></p>
 
-<h2>App 页面与下行反馈</h2>
+<h2>App 页面与下行反馈<span class="en" lang="en">App screens and feedback</span></h2>
 <div class="grid">
 <div class="preview">
-<section aria-label="桌面 App 状态示例">
-<div class="screen-top"><strong>Moon Phase</strong><span id="demo-link" class="status" role="status">已连接 · 蓝牙</span></div>
-<div class="screen-grid"><div><div class="muted">有线总输出</div><div class="watts" id="demo-total">85 W</div><div id="demo-power" class="muted">手机无线分配 15 W</div></div>
-<ul class="ports" aria-label="有线端口功率"><li><span>C1</span><strong>60 W</strong></li><li><span>C2</span><strong>15 W</strong></li><li><span>C3</span><strong>5 W</strong></li><li><span>A1</span><strong>5 W</strong></li></ul></div>
-<div class="answer" aria-live="polite"><strong id="demo-title">底座状态</strong><p id="demo-copy">C1 正在以 60 W 给已连接设备充电。</p></div>
+<section aria-label="桌面 App 状态示例 / Desktop app status demo">
+<div class="screen-top"><strong>无限环绕<span class="en" lang="en">Infinite Orbit</span></strong><span id="demo-link" class="status" role="status">已连接 · 蓝牙<span class="en" lang="en">Connected · Bluetooth</span></span></div>
+<div class="screen-grid"><div><div class="muted">有线总输出<span class="en" lang="en">Total wired output</span></div><div class="watts" id="demo-total">85 W</div><div id="demo-power" class="muted">手机无线分配 15 W<span class="en" lang="en">15 W allocated for wireless charging</span></div></div>
+<ul class="ports" aria-label="有线端口功率 / Wired port power"><li><span>C1</span><strong>60 W</strong></li><li><span>C2</span><strong>15 W</strong></li><li><span>C3</span><strong>5 W</strong></li><li><span>A1</span><strong>5 W</strong></li></ul></div>
+<div class="answer" aria-live="polite"><strong id="demo-title">底座状态<span class="en" lang="en">Dock status</span></strong><p id="demo-copy">C1 正在以 60 W 给已连接设备充电。<span class="en" lang="en">C1 is delivering 60 W to a connected device.</span></p></div>
 </section>
-<div class="controls" aria-label="切换场景示例">
-<button type="button" data-scene="attached" aria-pressed="true">扣合</button>
-<button type="button" data-scene="result" aria-pressed="false">AI 回复</button>
-<button type="button" data-scene="offline" aria-pressed="false">云端离线</button>
-<button type="button" data-scene="away" aria-pressed="false">离座并断开</button>
+<div class="controls" aria-label="切换场景示例 / Demo scenario selection">
+<button type="button" data-scene="attached" aria-pressed="true">扣合<span class="en" lang="en">Docked</span></button>
+<button type="button" data-scene="result" aria-pressed="false">AI 回复<span class="en" lang="en">AI reply</span></button>
+<button type="button" data-scene="offline" aria-pressed="false">云端离线<span class="en" lang="en">Cloud offline</span></button>
+<button type="button" data-scene="away" aria-pressed="false">离座并断开<span class="en" lang="en">Undocked and disconnected</span></button>
 </div>
 </div>
 <article class="panel">
-<h3>桌面页</h3>
-<p>抬眼先看有线总输出、手机无线分配功率与四口实测读数。进入端口详情后查看已连接、待机、限功率和保护状态。连接慢或掉线，用文字解释并给出恢复动作。</p>
-<h3>语音与文字</h3>
-<p>App 显示「正在收音」「识别中」「正在生成」以及流式文本。回复进入会话区，支持停止生成或停止播报。端口查询使用本地数据，可离线。手机取走后保留会话与已生成文本。</p>
-<h3>设备操作回执</h3>
-<p>例如「关闭 C2」先在 App 展示端口与影响，用户确认再发指令。App 收到底座执行回执并确认端口状态后显示「C2 已关闭」。超时显示「未确认」并刷新端口状态。</p>
+<h3>桌面页<span class="en" lang="en">Desktop dashboard</span></h3>
+<p>抬眼先看有线总输出、手机无线分配功率与四口实测读数。进入端口详情后查看已连接、待机、限功率和保护状态。连接慢或掉线，用文字解释并给出恢复动作。<span class="en" lang="en">Show total wired output, allocated wireless power, and four measured port readings at a glance. Port details show connected, idle, power-limited, or protected states. Explain delays and disconnects and offer a recovery action.</span></p>
+<h3>语音与文字<span class="en" lang="en">Voice and text</span></h3>
+<p>App 显示「正在收音」「识别中」「正在生成」以及流式文本。回复进入会话区，支持停止生成或停止播报。端口查询使用本地数据，可离线。手机取走后保留会话与已生成文本。<span class="en" lang="en">Show listening, transcription, generation, and streaming text. Replies appear in the conversation, with options to stop generation or playback. Local port queries work offline. Undocking keeps the conversation and generated text.</span></p>
+<h3>设备操作回执<span class="en" lang="en">Command confirmation</span></h3>
+<p>例如「关闭 C2」先在 App 展示端口与影响，用户确认再发指令。App 收到底座执行回执并确认端口状态后显示「C2 已关闭」。超时显示「未确认」并刷新端口状态。<span class="en" lang="en">For “Turn off C2,” show the port and impact before asking for confirmation. Report “C2 is off” only after the dock acknowledges execution and its state is verified. On timeout, show “Not confirmed” and refresh port status.</span></p>
 </article>
 </div>
 
-<h2>首版范围与验收</h2>
+<h2>首版范围与验收<span class="en" lang="en">First release and acceptance criteria</span></h2>
 <div class="table-wrap"><table>
-<thead><tr><th scope="col">首版交付</th><th scope="col">样机验收目标</th></tr></thead>
+<thead><tr><th scope="col">首版交付<span class="en" lang="en">First release</span></th><th scope="col">样机验收目标<span class="en" lang="en">Prototype acceptance targets</span></th></tr></thead>
 <tbody>
-<tr><td>实体配对、BLE 自动重连、可选局域网 Wi‑Fi、桌面／移动布局</td><td>已配对、App 前台、手机和底座均就绪的条件下，从就座事件到第一屏真实端口数据，<strong>P95 ≤ 3 秒</strong>。分别测纯 BLE、Wi‑Fi 权限拒绝、访客网隔离及多手机在场。</td></tr>
-<tr><td>USB 和手机无线分开显示；数据过期提示；过温或保护提示</td><td>云端断网、App 退出、蓝牙断开或取走手机时，四口仍能按底座策略供电。PD 分析仪记录仅因扣合或离座是否触发重协商、VBUS 跌落或中断。实时遥测按约 1 秒更新。连续 3 秒未收到新数据时，原数值标记为旧数据并显示上次更新时间，阈值待样机确认。</td></tr>
-<tr><td>手机语音输入、App 文字结果、本地端口查询、可选手机播报</td><td>语音与文字都能看到结果、取消和明确的失败状态。关闭或开启端口等改变供电的动作要经过 App 确认，重复回执不会重复执行。</td></tr>
-<tr><td>权限、解绑与恢复</td><td>拒绝麦克风权限仍可输入文字、查看充电。关闭或解绑后底座继续供电。换机需要用户重新授权，旧手机失去控制权。原始录音默认不长期保存。</td></tr>
+<tr><td>实体配对、BLE 自动重连、可选局域网 Wi‑Fi、桌面／移动布局<span class="en" lang="en">Physical pairing, BLE reconnect, optional LAN Wi-Fi, and docked/mobile layouts</span></td><td>已配对、App 前台、手机和底座均就绪的条件下，从就座事件到第一屏真实端口数据，<strong>P95 ≤ 3 秒</strong>。分别测纯 BLE、Wi‑Fi 权限拒绝、访客网隔离及多手机在场。<span class="en" lang="en">With a paired phone, foreground app, and both devices ready, target P95 ≤ 3 s from seating to the first live port display. Test BLE only, denied Wi-Fi permission, guest isolation, and multiple phones nearby.</span></td></tr>
+<tr><td>USB 和手机无线分开显示；数据过期提示；过温或保护提示<span class="en" lang="en">Separate wired and wireless status, stale data, and protection alerts</span></td><td>云端断网、App 退出、蓝牙断开或取走手机时，四口仍能按底座策略供电。PD 分析仪记录仅因扣合或离座是否触发重协商、VBUS 跌落或中断。实时遥测按约 1 秒更新。连续 3 秒未收到新数据时，原数值标记为旧数据并显示上次更新时间，阈值待样机确认。<span class="en" lang="en">The four ports keep operating per dock policy when cloud access, the app, or Bluetooth is lost or the phone is removed. Use a PD analyzer to check for renegotiation, VBUS dips, or interruptions from docking and undocking alone. Refresh near once per second. After three seconds without data, mark readings stale and show the last update time. Confirm thresholds with the prototype.</span></td></tr>
+<tr><td>手机语音输入、App 文字结果、本地端口查询、可选手机播报<span class="en" lang="en">Voice input, text replies, local port queries, and optional playback</span></td><td>语音与文字都能看到结果、取消和明确的失败状态。关闭或开启端口等改变供电的动作要经过 App 确认，重复回执不会重复执行。<span class="en" lang="en">Voice and text both support results, cancellation, and explicit errors. Power-changing actions require confirmation in the app. Duplicate acknowledgments must not repeat an action.</span></td></tr>
+<tr><td>权限、解绑与恢复<span class="en" lang="en">Permissions, unpairing, and recovery</span></td><td>拒绝麦克风权限仍可输入文字、查看充电。关闭或解绑后底座继续供电。换机需要用户重新授权，旧手机失去控制权。原始录音默认不长期保存。<span class="en" lang="en">Users who deny microphone permission can type and view charging data. Closing the app or unpairing leaves charging active. A replacement phone requires fresh authorization and revokes control from the previous phone. Raw audio is not retained long term by default.</span></td></tr>
 </tbody>
 </table></div>
-<p class="foot">功率沿用 V6 方案。四个有线口与无线合计最高 100 W 为设计目标。无线最高 15 W，余量不足时优先维持既有 USB 供电合同，App 应显示「无线等待功率余量」。本页交互为示意，指标待 App、底座和样机联调确认。</p>
+<p class="foot">功率沿用 V6 方案。四个有线口与无线合计最高 100 W 为设计目标。无线最高 15 W，余量不足时优先维持既有 USB 供电合同，App 应显示「无线等待功率余量」。本页交互为示意，指标待 App、底座和样机联调确认。<span class="en" lang="en">The V6 design target is up to 100 W combined across the four wired ports and wireless charging. Wireless charging is capped at 15 W. Preserve existing USB contracts when headroom is limited and show “Wireless charging waiting for power headroom.” This demo is illustrative. Validate targets with the app, dock, and prototype together.</span></p>
 </main>
 <script>
 const preview = {
-  attached: ["已连接 · 蓝牙", "85 W", "手机无线分配 15 W", "底座状态", "C1 正在以 60 W 给已连接设备充电。"],
-  result: ["已连接 · Wi‑Fi", "85 W", "手机无线分配 15 W", "AI 回复", "会议议程建议：先确认目标，再讨论方案，最后明确下一步负责人。"],
-  offline: ["底座已连接 · 云端离线", "85 W", "手机无线分配 15 W", "云端暂不可用", "恢复手机网络后重试。还能查看底座实时功率或查询端口。"],
-  away: ["已离座 · 底座连接断开", "85 W", "上次更新 · 实时读数暂停", "会话仍可查看", "手机无线充电已结束。底座继续为其他设备供电。"],
+  attached: [["已连接 · 蓝牙", "Connected · Bluetooth"], "85 W", ["手机无线分配 15 W", "15 W allocated for wireless charging"], ["底座状态", "Dock status"], ["C1 正在以 60 W 给已连接设备充电。", "C1 is delivering 60 W to a connected device."]],
+  result: [["已连接 · Wi‑Fi", "Connected · Wi-Fi"], "85 W", ["手机无线分配 15 W", "15 W allocated for wireless charging"], ["AI 回复", "AI reply"], ["会议议程建议：先确认目标，再讨论方案，最后明确下一步负责人。", "Suggested agenda: confirm the goal, review options, and assign owners for the next steps."]],
+  offline: [["底座已连接 · 云端离线", "Dock connected · Cloud offline"], "85 W", ["手机无线分配 15 W", "15 W allocated for wireless charging"], ["云端暂不可用", "Cloud unavailable"], ["恢复手机网络后重试。还能查看底座实时功率或查询端口。", "Reconnect the phone and try again. Live dock power and local port queries are still available."]],
+  away: [["已离座 · 底座连接断开", "Undocked · Dock disconnected"], "85 W", ["上次更新 · 实时读数暂停", "Last reading · Live updates paused"], ["会话仍可查看", "Conversation still available"], ["手机无线充电已结束。底座继续为其他设备供电。", "Wireless phone charging has stopped. The dock continues powering other devices."]],
 };
 const ids = ["demo-link", "demo-total", "demo-power", "demo-title", "demo-copy"];
 const buttons = [...document.querySelectorAll("[data-scene]")];
-for (const button of buttons) {
-  button.addEventListener("click", () => {
-    for (const control of buttons) control.setAttribute("aria-pressed", control === button);
-    for (const [i, value] of preview[button.dataset.scene].entries()) document.getElementById(ids[i]).textContent = value;
-    const stale = button.dataset.scene === "away";
-    document.querySelector(".ports").setAttribute("aria-label", stale ? "上次记录的端口功率" : "有线端口功率");
-    document.querySelector(".ports").classList.toggle("muted", stale);
-  });
+function showScene(scene) {
+  for (const control of buttons) control.setAttribute("aria-pressed", control.dataset.scene === scene);
+  for (const [i, value] of preview[scene].entries()) {
+    const field = document.getElementById(ids[i]);
+    if (!Array.isArray(value)) {
+      field.textContent = value;
+      continue;
+    }
+    field.textContent = value[0];
+    const english = document.createElement("span");
+    english.className = "en";
+    english.lang = "en";
+    english.textContent = value[1];
+    field.append(english);
+  }
+  const stale = scene === "away";
+  document.querySelector(".ports").setAttribute("aria-label", stale ? "上次记录的端口功率 / Last recorded port power" : "有线端口功率 / Wired port power");
+  document.querySelector(".ports").classList.toggle("muted", stale);
 }
+for (const button of buttons) button.addEventListener("click", () => showScene(button.dataset.scene));
+showScene("attached");
 </script>
 </body>
 </html>
