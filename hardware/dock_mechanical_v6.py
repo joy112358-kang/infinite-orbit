@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Concept geometry in mm for a removable phone and an independently powered dock."""
+"""可拆手机与独立供电底座的概念模型，单位为毫米。
+
+Concept geometry in mm for a removable phone and an independently powered dock.
+"""
 from math import atan, degrees
 from pathlib import Path
 
@@ -44,6 +47,7 @@ shell = outer.intersect(wedge(JOINT)).faces(">Z").edges().fillet(2.4)
 shell = shell.cut(inner.intersect(wedge(JOINT - 1, WALL)))
 lower = outer.intersect(box(0, 0, FOOT, WIDTH, DEPTH, JOINT - FOOT)).faces("<Z").edges().fillet(.8)
 
+# 托盘从上方开口装入，侧边指槽露出手机边缘。
 # The carrier slides down through the top opening. Side notches expose the phone edges.
 seat_x, seat_y = 80.6, 40.6
 rim = rounded(-seat_x, -seat_y, -10.1, 2 * seat_x, 2 * seat_y, 9.8, 11.8)
@@ -58,6 +62,7 @@ for x in (-87, 73):
     carrier = carrier.cut(notch)
     shell = shell.cut(seat_plane(notch))
 
+# 短托唇承受侧向力，磁铁负责对位。
 # Identify the low edge by touch. This small lip carries shear while the magnets align.
 lip = rounded(-23, -40.25, -7.7, 46, 1.05, 2.0, .4)
 carrier = seat_plane(carrier.union(lip))
@@ -65,6 +70,7 @@ coil = seat_plane(cylinder(0, 0, -12.9, 25, 2.6))
 magnet_ring = cylinder(0, 0, -12.9, 29, 2.6).cut(cylinder(0, 0, -13, 26, 3))
 magnet_ring = seat_plane(magnet_ring)
 
+# 通用手机及保护壳包络，底面由托盘支撑。
 # Generic phone and case envelope. Its lower face bears on the carrier.
 phone_shape = rounded(-79, -39, -8.2, 158, 78, 9.6, 8.5)
 phone_shape = phone_shape.union(rounded(-73, 12, -10.45, 30, 21, 2.25, 4))
@@ -143,4 +149,5 @@ for first, second in checks:
 bounds = assembly.toCompound().BoundingBox()
 assert abs(bounds.xlen - WIDTH) < .001 and abs(bounds.ylen - DEPTH) < .001
 assembly.export(str(OUTPUT / "Moon-Phase-V6-assembly.step"))
+print(f"已检查 {len(parts)} 个组件，装配尺寸 {bounds.xlen:.2f} × {bounds.ylen:.2f} × {bounds.zlen:.2f} mm。")
 print(f"Checked {len(parts)} entries. Assembly {bounds.xlen:.2f} × {bounds.ylen:.2f} × {bounds.zlen:.2f} mm.")
